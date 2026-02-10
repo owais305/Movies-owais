@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Scroll Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: #fff;
+            background: #0a0a0a;
+        }
+
+        /* Background movie scenes */
+        .background-scenes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            transition: opacity 1s ease;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .scene.active {
+            opacity: 1;
+        }
+
+        .scene-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 30px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e50914;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-links {
+            float: right;
+            margin-top: 10px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #e50914;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: #b00710;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Movie sections */
+        .movie-section {
+            min-height: 100vh;
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .movie-content {
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .movie-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #e50914;
+        }
+
+        .movie-content .year {
+            color: #aaa;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .movie-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .movie-content .rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .movie-content .rating i {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+
+        .movie-content .rating span {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .cast {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .actor {
+            text-align: center;
+            width: 80px;
+        }
+
+        .actor img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e50914;
+            margin-bottom: 8px;
+        }
+
+        .actor p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-indicator i {
+            color: #e50914;
+            font-size: 1.5rem;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            margin-top: 50px;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e50914;
+        }
+
+        footer p {
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .movie-content h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .movie-content {
+                padding: 30px;
+            }
+
+            .movie-content h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                float: none;
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .nav-links a {
+                margin: 0 10px;
+            }
+
+            header {
+                padding: 15px 0;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .movie-content {
+                padding: 20px;
+            }
+
+            .movie-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .movie-content p {
+                font-size: 1rem;
+            }
+
+            .cast {
+                justify-content: center;
+            }
+
+            .scroll-indicator {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background movie scenes -->
+    <div class="background-scenes">
+        <div class="scene active" id="scene-1"
+            style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1925&q=80');">
+            <div class="scene-overlay"></div>
+        </div>
+        <div class="scene" id="scene-2"
+            style="background-image: url('https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <div class="scene-overlay"></div>
+        </div>
+        <div class="scene" id="scene-3"
+            style="background-image: url('https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');">
+            <div class="scene-overlay"></div>
+        </div>
+        <div class="scene" id="scene-4"
+            style="background-image: url('https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <div class="scene-overlay"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <a href="#" class="logo">CINEMAX</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="movie.html">Movies</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Immerse Yourself in Cinematic Magic</h1>
+                <p>Scroll to explore blockbuster movies with stunning visual backgrounds that transform as you navigate.
+                </p>
+                <a href="#movies" class="cta-button">Explore Movies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Sections -->
+    <section class="movie-section" id="movie-1">
+        <div class="container">
+            <div class="movie-content">
+                <h2>The Dark Knight</h2>
+                <p class="year">2008 • Action, Crime, Drama</p>
+                <p>When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept
+                    one of the greatest psychological and physical tests of his ability to fight injustice.</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>9.0/10</span>
+                </div>
+                <div class="cast">
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Christian Bale">
+                        <p>Christian Bale</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Heath Ledger">
+                        <p>Heath Ledger</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Aaron Eckhart">
+                        <p>Aaron Eckhart</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="movie-section" id="movie-2">
+        <div class="container">
+            <div class="movie-content">
+                <h2>Inception</h2>
+                <p class="year">2010 • Action, Sci-Fi, Thriller</p>
+                <p>A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse
+                    task of planting an idea into the mind of a C.E.O., but his tragic past may doom the project and his
+                    team to disaster.</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>8.8/10</span>
+                </div>
+                <div class="cast">
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Leonardo DiCaprio">
+                        <p>Leonardo DiCaprio</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Joseph Gordon-Levitt">
+                        <p>Joseph Gordon-Levitt</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Ellen Page">
+                        <p>Ellen Page</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="movie-section" id="movie-3">
+        <div class="container">
+            <div class="movie-content">
+                <h2>Interstellar</h2>
+                <p class="year">2014 • Adventure, Drama, Sci-Fi</p>
+                <p>A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival,
+                    exploring cosmic phenomena and the relativity of time and space.</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>8.6/10</span>
+                </div>
+                <div class="cast">
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1516487200032-8532cb603261?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Matthew McConaughey">
+                        <p>Matthew McConaughey</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Anne Hathaway">
+                        <p>Anne Hathaway</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Jessica Chastain">
+                        <p>Jessica Chastain</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="movie-section" id="movie-4">
+        <div class="container">
+            <div class="movie-content">
+                <h2>The Matrix</h2>
+                <p class="year">1999 • Action, Sci-Fi</p>
+                <p>A computer hacker learns from mysterious rebels about the true nature of his reality and his role in
+                    the war against its controllers, exploring themes of reality, identity, and control.</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>8.7/10</span>
+                </div>
+                <div class="cast">
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Keanu Reeves">
+                        <p>Keanu Reeves</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Laurence Fishburne">
+                        <p>Laurence Fishburne</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Carrie-Anne Moss">
+                        <p>Carrie-Anne Moss</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <i class="fas fa-film"></i>
+        <span>Movie</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Cinemax Movie Experience. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const header = document.getElementById('header');
+        const scenes = document.querySelectorAll('.scene');
+        const movieSections = document.querySelectorAll('.movie-section');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        // Variables to track scroll
+        let currentScene = 0;
+        let isScrolling = false;
+
+        // Update header on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Update background scene based on scroll position
+            updateBackgroundScene();
+        });
+
+        // Update background scene based on scroll position
+        function updateBackgroundScene() {
+            if (isScrolling) return;
+
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+
+            // Calculate which scene should be active based on scroll position
+            const sceneIndex = Math.floor((scrollPosition / (documentHeight - windowHeight)) * scenes.length);
+
+            if (sceneIndex !== currentScene && sceneIndex >= 0 && sceneIndex < scenes.length) {
+                currentScene = sceneIndex;
+                changeScene(sceneIndex);
+            }
+
+            // Update scroll indicator text
+            updateScrollIndicator();
+        }
+
+        // Change background scene
+        function changeScene(index) {
+            // Remove active class from all scenes
+            scenes.forEach(scene => {
+                scene.classList.remove('active');
+            });
+
+            // Add active class to current scene
+            scenes[index].classList.add('active');
+
+            // Update scroll indicator
+            scrollIndicator.innerHTML = `<i class="fas fa-film"></i><span>Movie ${index + 1}</span>`;
+        }
+
+        // Update scroll indicator text
+        function updateScrollIndicator() {
+            const movieTitles = ["The Dark Knight", "Inception", "Interstellar", "The Matrix"];
+            const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+
+            if (scrollPercentage < 25) {
+                scrollIndicator.innerHTML = `<i class="fas fa-film"></i><span>${movieTitles[0]}</span>`;
+            } else if (scrollPercentage < 50) {
+                scrollIndicator.innerHTML = `<i class="fas fa-film"></i><span>${movieTitles[1]}</span>`;
+            } else if (scrollPercentage < 75) {
+                scrollIndicator.innerHTML = `<i class="fas fa-film"></i><span>${movieTitles[2]}</span>`;
+            } else {
+                scrollIndicator.innerHTML = `<i class="fas fa-film"></i><span>${movieTitles[3]}</span>`;
+            }
+        }
+
+        // Scroll to movie section when clicking on scroll indicator
+        scrollIndicator.addEventListener('click', () => {
+            const movieIndex = currentScene + 1;
+            const targetSection = document.getElementById(`movie-${movieIndex}`);
+
+            if (targetSection) {
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        updateScrollIndicator();
+
+        // Prevent rapid scrolling from triggering too many scene changes
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            isScrolling = true;
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+            }, 150);
+        });
+
+        // Responsive adjustments
+        function handleResize() {
+            // Update any responsive behavior here
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</body>
+
+</html>

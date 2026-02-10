@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Section | Cinemax</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e50914;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        .nav-links a.active {
+            color: #e50914;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e50914;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            color: #fff;
+            width: 250px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e50914;
+            width: 300px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .user-profile {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #e50914, #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Styles */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            border-top: 1px solid #333;
+            z-index: 1000;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-links a:hover {
+            background: #333;
+            color: #e50914;
+        }
+
+        .mobile-nav-links a.active {
+            background: #e50914;
+            color: white;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1925&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e50914;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #aaa;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: #1a1a1a;
+            padding: 25px 0;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ccc;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 12px 15px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            align-self: flex-end;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #e50914;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #b00710;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #2a2a2a;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        .btn-secondary:hover {
+            background-color: #333;
+        }
+
+        /* Movie Categories */
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover {
+            background: #333;
+        }
+
+        .category-btn.active {
+            background: #e50914;
+            color: white;
+        }
+
+        /* Movie Grid */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .movie-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-info {
+            padding: 20px;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+            height: 3.2rem;
+            overflow: hidden;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .movie-rating {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .movie-rating i {
+            margin-right: 5px;
+        }
+
+        .movie-description {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            height: 4.5rem;
+            overflow: hidden;
+        }
+
+        .movie-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .watch-btn {
+            background-color: #e50914;
+            color: white;
+            flex: 1;
+            margin-right: 10px;
+            justify-content: center;
+        }
+
+        .watch-btn:hover {
+            background-color: #b00710;
+        }
+
+        .favorite-btn {
+            background-color: #333;
+            color: white;
+            width: 40px;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover {
+            background-color: #444;
+        }
+
+        .favorite-btn.active {
+            background-color: #e50914;
+        }
+
+        /* Featured Movie */
+        .featured-movie {
+            display: flex;
+            background: linear-gradient(to right, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .featured-poster {
+            flex: 0 0 300px;
+        }
+
+        .featured-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: #e50914;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .featured-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+
+        .featured-rating {
+            display: flex;
+            align-items: center;
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .featured-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .featured-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-lg {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 60px;
+        }
+
+        .page-btn {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover {
+            background: #333;
+        }
+
+        .page-btn.active {
+            background: #e50914;
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 60px 0 30px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #e50914;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #e50914;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Pagination Info */
+        .pagination-info {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .featured-movie {
+                flex-direction: column;
+            }
+
+            .featured-poster {
+                flex: 0 0 400px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-banner h1 {
+                font-size: 2.8rem;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+
+            .filter-buttons {
+                align-self: stretch;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .user-actions {
+                width: auto;
+                justify-content: flex-end;
+            }
+
+            /* Hide search bar on mobile */
+            .search-box {
+                display: none;
+            }
+
+            .hero-banner h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-banner p {
+                font-size: 1rem;
+            }
+
+            .stats {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .featured-title {
+                font-size: 2rem;
+            }
+
+            .featured-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-banner {
+                padding: 50px 0;
+            }
+
+            .hero-banner h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .stat-item {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+
+            .movie-poster {
+                height: 280px;
+            }
+
+            .featured-poster {
+                flex: 0 0 250px;
+            }
+
+            .featured-actions {
+                flex-direction: column;
+            }
+
+            .categories {
+                padding-bottom: 5px;
+            }
+
+            .category-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+
+            /* Mobile pagination adjustments */
+            .pagination {
+                gap: 5px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .movie-poster {
+                height: 350px;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .user-profile {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">CINE<span>MAX</span></a>
+
+            <!-- Desktop Navigation -->
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#" class="active">Movies</a>
+                <a href="show.html">TV Shows</a>
+                <a href="New.html">New & Popular</a>
+                <a href="Mylist.html">My List</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <div class="user-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search movies..." id="searchInput">
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <div class="mobile-nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active">Movies</a>
+                    <a href="show.html">TV Shows</a>
+                    <a href="New.html">New & Popular</a>
+                    <a href="Mylist.html">My List</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="container">
+            <h1>Explore Our Movie Collection</h1>
+            <p>Discover thousands of movies across all genres. Filter by category, year, rating and more to find your
+                next favorite film.</p>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">5,280</span>
+                    <span class="stat-label">Movies Available</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24</span>
+                    <span class="stat-label">Genres</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfied Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">120+</span>
+                    <span class="stat-label">New Monthly</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="genre">Genre</label>
+                    <select id="genre">
+                        <option value="all">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                        <option value="horror">Horror</option>
+                        <option value="romance">Romance</option>
+                        <option value="thriller">Thriller</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="year">Release Year</label>
+                    <select id="year">
+                        <option value="all">All Years</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="rating">Minimum Rating</label>
+                    <select id="rating">
+                        <option value="0">Any Rating</option>
+                        <option value="7">7+</option>
+                        <option value="8">8+</option>
+                        <option value="9">9+</option>
+                    </select>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="btn btn-primary" id="applyFilters">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                    <button class="btn btn-secondary" id="resetFilters">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All Movies</button>
+            <button class="category-btn" data-category="trending">Trending Now</button>
+            <button class="category-btn" data-category="new">New Releases</button>
+            <button class="category-btn" data-category="top">Top Rated</button>
+            <button class="category-btn" data-category="action">Action</button>
+            <button class="category-btn" data-category="comedy">Comedy</button>
+            <button class="category-btn" data-category="drama">Drama</button>
+            <button class="category-btn" data-category="sci-fi">Sci-Fi</button>
+        </div>
+
+        <!-- Featured Movie -->
+        <section class="featured-movie">
+            <div class="featured-poster">
+                <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80"
+                    alt="Featured Movie">
+            </div>
+            <div class="featured-content">
+                <span class="featured-badge">Featured This Week</span>
+                <h2 class="featured-title">The Last Frontier</h2>
+                <div class="featured-meta">
+                    <span>2023</span>
+                    <span>2h 28m</span>
+                    <span class="featured-rating">
+                        <i class="fas fa-star"></i> 8.7/10
+                    </span>
+                    <span>Action, Adventure</span>
+                </div>
+                <p class="featured-description">
+                    In a dystopian future where Earth's resources are depleted, a team of explorers embarks on a
+                    dangerous mission to a newly discovered planet that could hold the key to humanity's survival. As
+                    they face unknown dangers, they must confront their own demons and make impossible choices.
+                </p>
+                <div class="featured-actions">
+                    <button class="btn btn-primary btn-lg">
+                        <i class="fas fa-play"></i> Watch Now
+                    </button>
+                    <button class="btn btn-secondary btn-lg">
+                        <i class="fas fa-info-circle"></i> More Info
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pagination Info -->
+        <div class="pagination-info" id="paginationInfo">
+            Page <span id="currentPage">1</span> of <span id="totalPages">5</span> |
+            Showing <span id="startIndex">1</span>-<span id="endIndex">12</span> of <span id="totalMovies">24</span>
+            movies
+        </div>
+
+        <!-- Movie Grid -->
+        <div class="movie-grid" id="movieGrid">
+            <!-- Movie cards will be generated by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn" id="prevPage" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="page-btn active" data-page="1">1</button>
+            <button class="page-btn" data-page="2">2</button>
+            <button class="page-btn" data-page="3">3</button>
+            <button class="page-btn" data-page="4">4</button>
+            <button class="page-btn" data-page="5">5</button>
+            <button class="page-btn" id="nextPage">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CINEMAX</h3>
+                    <p style="color: #aaa; line-height: 1.6;">The ultimate destination for movie lovers. Watch thousands
+                        of movies across all genres anytime, anywhere.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Browse</h3>
+                    <ul>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">TV Shows</a></li>
+                        <li><a href="#">New Releases</a></li>
+                        <li><a href="#">Trending</a></li>
+                        <li><a href="#">Top Rated</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="#">My Profile</a></li>
+                        <li><a href="#">Watchlist</a></li>
+                        <li><a href="#">History</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Copyright</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 CINEMAX. All rights reserved. Movie data and images are for demonstration purposes only.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Movie data (60 movies for 5 pages)
+        const allMovies = [
+            // Page 1 Movies (1-12)
+            {
+                id: 1,
+                title: "Dune: Part Two",
+                year: 2023,
+                rating: 8.8,
+                genre: "sci-fi",
+                description: "Paul Atreides unites with the Fremen to seek revenge against those who destroyed his family.",
+                image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2094&q=80",
+                trending: true,
+                new: true,
+                top: true
+            },
+            {
+                id: 2,
+                title: "The Batman",
+                year: 2022,
+                rating: 7.8,
+                genre: "action",
+                description: "Batman ventures into Gotham City's underworld when a sadistic killer leaves behind a trail of cryptic clues.",
+                image: "https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                trending: true,
+                new: false,
+                top: true
+            },
+            {
+                id: 3,
+                title: "Everything Everywhere",
+                year: 2022,
+                rating: 7.9,
+                genre: "comedy",
+                description: "An aging Chinese immigrant is swept up in an insane adventure where she alone can save the world.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzbShg1Vg499tn3HB93LCJOL0tKWZUtCDBzA&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 4,
+                title: "Top Gun: Maverick",
+                year: 2022,
+                rating: 8.3,
+                genre: "action",
+                description: "After thirty years, Maverick is still pushing the envelope as a test pilot and must confront ghosts of his past.",
+                image: "https://m.media-amazon.com/images/M/MV5BMDBkZDNjMWEtOTdmMi00NmExLTg5MmMtNTFlYTJlNWY5YTdmXkEyXkFqcGc@._V1_.jpg",
+                trending: true,
+                new: false,
+                top: true
+            },
+            {
+                id: 5,
+                title: "The Flash",
+                year: 2023,
+                rating: 6.7,
+                genre: "action",
+                description: "Barry Allen uses his super speed to change the past, but his attempt to save his family creates a world without superheroes.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTnEokgzuxGApI8nFV1QRdnY4imAuwcfTfig&s",
+                trending: true,
+                new: true,
+                top: false
+            },
+            {
+                id: 6,
+                title: "Oppenheimer",
+                year: 2023,
+                rating: 8.6,
+                genre: "drama",
+                description: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+                image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80",
+                trending: true,
+                new: true,
+                top: true
+            },
+            {
+                id: 7,
+                title: "Avatar: The Way of Water",
+                year: 2022,
+                rating: 7.7,
+                genre: "sci-fi",
+                description: "Jake Sully lives with his newfound family on Pandora, but a new threat forces him to protect his home.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/f0535dd61f56bddd6ee7f3bfb765645e45d78f373418ae37ee5103cf6eebbff0.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 8,
+                title: "John Wick: Chapter 4",
+                year: 2023,
+                rating: 8.0,
+                genre: "action",
+                description: "John Wick uncovers a path to defeating the High Table, but must face a new enemy with powerful alliances.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/6d3d1461d50778271845ce7ec81ba2c5d76a20f7f84e5061cd099aabaedc77f9.jpg",
+                trending: true,
+                new: true,
+                top: true
+            },
+            {
+                id: 9,
+                title: "Barbie",
+                year: 2023,
+                rating: 7.2,
+                genre: "comedy",
+                description: "Barbie and Ken are having the time of their lives in the colorful and seemingly perfect world of Barbie Land.",
+                image: "https://upload.wikimedia.org/wikipedia/en/0/0b/Barbie_2023_poster.jpg",
+                trending: true,
+                new: true,
+                top: false
+            },
+            {
+                id: 10,
+                title: "Mission: Impossible",
+                year: 2023,
+                rating: 8.1,
+                genre: "action",
+                description: "Ethan Hunt and his IMF team must track down a terrifying new weapon that threatens humanity.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSafalx_eWYqtyL60gkiDE61XXeEmyeuRBf8g&s",
+                trending: true,
+                new: true,
+                top: true
+            },
+            {
+                id: 11,
+                title: "Spider-Man: No Way Home",
+                year: 2021,
+                rating: 8.2,
+                genre: "action",
+                description: "With Spider-Man's identity revealed, Peter asks Doctor Strange for help, unleashing a dangerous threat.",
+                image: "https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 12,
+                title: "The Super Mario Bros. Movie",
+                year: 2023,
+                rating: 7.1,
+                genre: "comedy",
+                description: "A plumber named Mario travels through an underground labyrinth with his brother to rescue a captured princess.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/0/04/The_Super_Mario_Bros_Movie_logo.png",
+                trending: true,
+                new: true,
+                top: false
+            },
+            // Page 2 Movies (13-24)
+            {
+                id: 13,
+                title: "Avengers: Endgame",
+                year: 2019,
+                rating: 8.4,
+                genre: "action",
+                description: "The remaining Avengers must figure out a way to bring back their vanquished allies for a final showdown.",
+                image: "http://images.justwatch.com/poster/118339636/s718/avengers-endgame.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 14,
+                title: "Inception",
+                year: 2010,
+                rating: 8.8,
+                genre: "sci-fi",
+                description: "A thief who steals corporate secrets through dream-sharing technology is given a chance to have his criminal history erased.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNbw78yd7GiEiQSiZ6VqLecsz4xn7bHilBlg&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 15,
+                title: "The Dark Knight",
+                year: 2008,
+                rating: 9.0,
+                genre: "action",
+                description: "Batman faces the Joker, a criminal mastermind who seeks to undermine order and create chaos in Gotham City.",
+                image: "https://images.moviesanywhere.com/bd47f9b7d090170d79b3085804075d41/c6140695-a35f-46e2-adb7-45ed829fc0c0.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 16,
+                title: "Parasite",
+                year: 2019,
+                rating: 8.6,
+                genre: "drama",
+                description: "A poor family schemes to become employed by a wealthy family by infiltrating their household.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTHqERudQeMKbEpp97lLK_unmW1aJZLdP_-A&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 17,
+                title: "Interstellar",
+                year: 2014,
+                rating: 8.6,
+                genre: "sci-fi",
+                description: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+                image: "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 18,
+                title: "La La Land",
+                year: 2016,
+                rating: 8.0,
+                genre: "drama",
+                description: "While navigating their careers in Los Angeles, a pianist and an actress fall in love while attempting to reconcile their aspirations.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/178c2a0f654a66eda07ca098fa243728b6bc7c5f4359863860e12c50be3b8e39.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 19,
+                title: "The Shawshank Redemption",
+                year: 1994,
+                rating: 9.3,
+                genre: "drama",
+                description: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
+                image: "https://images.moviesanywhere.com/53dd4d73ac5d1dacd2e577550023dab5/429f797f-c4ca-4d27-8fc5-ca552a5d86e7.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 20,
+                title: "Pulp Fiction",
+                year: 1994,
+                rating: 8.9,
+                genre: "drama",
+                description: "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four tales of violence and redemption.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/b44bc23c99db6f56a9cb656892524a617fda117921eb0d1a572ac8de74ef10ba.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 21,
+                title: "The Godfather",
+                year: 1972,
+                rating: 9.2,
+                genre: "drama",
+                description: "The aging patriarch of an organized crime dynasty transfers control to his reluctant son.",
+                image: "https://images.plex.tv/photo?size=large-1920&scale=1&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F3Tf8vXykYhzHdT0BtsYTp570JGQ.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 22,
+                title: "Fight Club",
+                year: 1999,
+                rating: 8.8,
+                genre: "drama",
+                description: "An insomniac office worker forms an underground fight club as a form of therapy.",
+                image: "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 23,
+                title: "Forrest Gump",
+                year: 1994,
+                rating: 8.8,
+                genre: "drama",
+                description: "The presidencies of Kennedy and Johnson, the Vietnam War, and other historical events unfold through the perspective of an Alabama man.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/22b7552b329aa7d1718ef2be6f046637d3dfebc9e1f972c38b90abc1fb1ef489.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 24,
+                title: "The Matrix",
+                year: 1999,
+                rating: 8.7,
+                genre: "sci-fi",
+                description: "A computer hacker learns about the true nature of his reality and his role in the war against its controllers.",
+                image: "https://images.moviesanywhere.com/7cd69a71b6643254b4ec1f7819923934/94aa20fe-6767-49f4-ba36-cf601f4c5d9c.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            // Page 3 Movies (25-36)
+            {
+                id: 25,
+                title: "Gladiator",
+                year: 2000,
+                rating: 8.5,
+                genre: "action",
+                description: "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/c959d2f5ddd6837d1dba4a783a7e3789814b5ac05a4efb187e98797d8974e4b4.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 26,
+                title: "The Lord of the Rings",
+                year: 2001,
+                rating: 8.9,
+                genre: "action",
+                description: "A meek Hobbit and eight companions set out on a journey to destroy the One Ring and save Middle-earth.",
+                image: "https://m.media-amazon.com/images/M/MV5BNzIxMDQ2YTctNDY4MC00ZTRhLTk4ODQtMTVlOWY4NTdiYmMwXkEyXkFqcGc@._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 27,
+                title: "Titanic",
+                year: 1997,
+                rating: 7.9,
+                genre: "drama",
+                description: "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.",
+                image: "https://cdn.prod.website-files.com/610c5007d3b7ee36cc3e07c1/63dcfec1c7bd554623aac800_Titanic-1.jpeg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 28,
+                title: "Jurassic Park",
+                year: 1993,
+                rating: 8.2,
+                genre: "sci-fi",
+                description: "A pragmatic paleontologist visiting an almost complete theme park is tasked with protecting a couple of kids after a power failure.",
+                image: "https://play-lh.googleusercontent.com/eva7FolhUYbitZab9d8iblT17i7O6wMofTFtCnbU00fazZX4Hkei3QatFUvSnNIndrA_AA=w240-h480-rw",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 29,
+                title: "Star Wars: Episode V",
+                year: 1980,
+                rating: 8.7,
+                genre: "sci-fi",
+                description: "After the Rebels are brutally overpowered by the Empire, Luke Skywalker begins his Jedi training with Yoda.",
+                image: "https://m.media-amazon.com/images/I/A10W5g12x6L._UF1000,1000_QL80_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 30,
+                title: "Back to the Future",
+                year: 1985,
+                rating: 8.5,
+                genre: "comedy",
+                description: "Marty McFly, a 17-year-old high school student, is accidentally sent thirty years into the past in a time-traveling DeLorean.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk4JM1KGoW4Oimvryb-SVr6-tGXtg_XxiNPQ&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 31,
+                title: "The Silence of the Lambs",
+                year: 1991,
+                rating: 8.6,
+                genre: "drama",
+                description: "A young F.B.I. cadet must receive the help of an incarcerated cannibal killer to help catch another serial killer.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ43uR915SfkRzymRDPawJDcTfWz4myFg44YQ&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 32,
+                title: "Schindler's List",
+                year: 1993,
+                rating: 9.0,
+                genre: "drama",
+                description: "In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ3aeH4quODDvLaY8PhMPgZWIfuxCgjrIaRg&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 33,
+                title: "Casablanca",
+                year: 1942,
+                rating: 8.5,
+                genre: "drama",
+                description: "A cynical American expatriate struggles to decide whether or not he should help his former lover and her fugitive husband escape.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR47jxI0_9NeeEmwL50h9zQQl9ZYk_UmBXAFw&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 34,
+                title: "The Wizard of Oz",
+                year: 1939,
+                rating: 8.1,
+                genre: "comedy",
+                description: "Young Dorothy Gale and her dog are swept away by a tornado to the magical land of Oz.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/1fdd2722ce9d89eb110f89d9d05254b473a9fe8df7533b91863aaf1bbd294fc6.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 35,
+                title: "Gone with the Wind",
+                year: 1939,
+                rating: 8.2,
+                genre: "drama",
+                description: "A manipulative woman and a roguish man conduct a turbulent romance in the American south during the Civil War.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWuoOSkLBx6V0njcSCoW1T-mgWLdmL4HoFmA&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 36,
+                title: "Citizen Kane",
+                year: 1941,
+                rating: 8.3,
+                genre: "drama",
+                description: "Following the death of publishing tycoon Charles Foster Kane, reporters scramble to uncover the meaning of his final utterance.",
+                image: "https://images.moviesanywhere.com/6f725a24172e213e2ba3f3b6a7083e31/f84c465e-5385-47d0-a1d3-e9643d10df5d.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            // Page 4 Movies (37-48)
+            {
+                id: 37,
+                title: "Seven Samurai",
+                year: 1954,
+                rating: 8.6,
+                genre: "action",
+                description: "Farmers from a village hire veteran samurai to protect them from bandits who will return after the harvest.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/f568c5fa3ffa94d80cf11605e2895660716a3d7480a92b1a1d5964fc0a05eca4.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 38,
+                title: "Goodfellas",
+                year: 1990,
+                rating: 8.7,
+                genre: "drama",
+                description: "The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen and his mob partners.",
+                image: "https://m.media-amazon.com/images/M/MV5BYjllYzEzZDUtMmUxMi00MjEwLWFiYTQtNTg5OWY1MTlhYjI0XkEyXkFqcGdeQW1pYnJ5YW50._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 39,
+                title: "The Departed",
+                year: 2006,
+                rating: 8.5,
+                genre: "drama",
+                description: "An undercover cop and a mole in the police attempt to identify each other while infiltrating an Irish gang.",
+                image: "https://images.moviesanywhere.com/84626dbd87e96ac264a3a495ddf4edbc/c5ab4d0d-ffcb-40c2-b5e3-a3df121ef2ec.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 40,
+                title: "Saving Private Ryan",
+                year: 1998,
+                rating: 8.6,
+                genre: "drama",
+                description: "Following the Normandy Landings, a group of U.S. soldiers go behind enemy lines to retrieve a paratrooper.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzdFj21HBCymrQM50F9Hykneh3cS3UhoIxbA&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 41,
+                title: "The Green Mile",
+                year: 1999,
+                rating: 8.6,
+                genre: "drama",
+                description: "The lives of guards on Death Row are affected by one of their charges: a black man accused of child murder.",
+                image: "https://images.moviesanywhere.com/3875280af5270deacfc628d591b89847/ac6a8771-3fca-41a0-9be2-be20a14b983a.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 42,
+                title: "The Prestige",
+                year: 2006,
+                rating: 8.5,
+                genre: "drama",
+                description: "After a tragic accident, two stage magicians engage in a battle to create the ultimate illusion.",
+                image: "https://i.ytimg.com/vi/2cKkaQ-kXR4/maxresdefault.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 43,
+                title: "The Lion King",
+                year: 1994,
+                rating: 8.5,
+                genre: "comedy",
+                description: "Lion prince Simba and his father are targeted by his bitter uncle, who wants to ascend the throne himself.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8aYfMr4p0covDTF8cyJof1HBllI_vOKj_RA&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 44,
+                title: "Alien",
+                year: 1979,
+                rating: 8.5,
+                genre: "sci-fi",
+                description: "The crew of a commercial spacecraft encounter a deadly lifeform after investigating an unknown transmission.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjdW2jubHiXGOTNWbrbvzqhYKPvYsjzFRavw&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 45,
+                title: "Terminator 2: Judgment Day",
+                year: 1991,
+                rating: 8.6,
+                genre: "sci-fi",
+                description: "A cyborg, identical to the one who failed to kill Sarah Connor, must now protect her teenage son.",
+                image: "https://m.media-amazon.com/images/M/MV5BNGMyMGNkMDUtMjc2Ni00NWFlLTgyODEtZTY2MzBiZTg0OWZiXkEyXkFqcGc@._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 46,
+                title: "Raiders of the Lost Ark",
+                year: 1981,
+                rating: 8.4,
+                genre: "action",
+                description: "In 1936, archaeologist Indiana Jones is hired by the U.S. government to find the Ark of the Covenant before the Nazis.",
+                image: "https://images.justwatch.com/poster/181660620/s718/raiders-of-the-lost-ark.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 47,
+                title: "Jaws",
+                year: 1975,
+                rating: 8.1,
+                genre: "drama",
+                description: "A giant great white shark arrives on the shores of a New England beach resort and wreaks havoc.",
+                image: "https://images.justwatch.com/poster/300443705/s718/jaws.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 48,
+                title: "Psycho",
+                year: 1960,
+                rating: 8.5,
+                genre: "drama",
+                description: "A Phoenix secretary embezzles $40,000 from her employer's client, goes on the run, and checks into a remote motel.",
+                image: "https://m.media-amazon.com/images/M/MV5BYjZhMzFiZjItODA3ZC00MmRhLWIzMGYtMmVjOWUwYTA3MTRjXkEyXkFqcGc@._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            // Page 5 Movies (49-60)
+            {
+                id: 49,
+                title: "The Shining",
+                year: 1980,
+                rating: 8.4,
+                genre: "drama",
+                description: "A family heads to an isolated hotel for the winter where a sinister presence influences the father into violence.",
+                image: "https://m.media-amazon.com/images/M/MV5BNmM5ZThhY2ItOGRjOS00NzZiLWEwYTItNDgyMjFkOTgxMmRiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 50,
+                title: "2001: A Space Odyssey",
+                year: 1968,
+                rating: 8.3,
+                genre: "sci-fi",
+                description: "After discovering a mysterious artifact buried beneath the Lunar surface, humanity sets off on a quest.",
+                image: "https://www.tallengestore.com/cdn/shop/products/2001_A_Space_Odyssey_-_Stanley_Kubrick_-_Tallenge_Hollywood_Classic_Movie_Art_Poster_Collection_-_Copy_5f5a9ecb-6bda-47cc-9b16-e053efdc2b88.jpg?v=1570086014",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 51,
+                title: "Apocalypse Now",
+                year: 1979,
+                rating: 8.4,
+                genre: "drama",
+                description: "A U.S. Army officer serving in Vietnam is tasked with assassinating a renegade Special Forces Colonel.",
+                image: "https://images.justwatch.com/poster/172362494/s718/apocalypse-now-final-cut.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 52,
+                title: "Blade Runner",
+                year: 1982,
+                rating: 8.1,
+                genre: "sci-fi",
+                description: "A blade runner must pursue and terminate four replicants who stole a ship in space and have returned to Earth.",
+                image: "https://m.media-amazon.com/images/M/MV5BOWQ4YTBmNTQtMDYxMC00NGFjLTkwOGQtNzdhNmY1Nzc1MzUxXkEyXkFqcGc@._V1_.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 53,
+                title: "The Good, the Bad and the Ugly",
+                year: 1966,
+                rating: 8.8,
+                genre: "action",
+                description: "A bounty hunting scam joins two men in an uneasy alliance against a third in a race to find a fortune in gold.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWV4VBRZcIpIU4pNKryiqQ0OKEpgQ5X6btwQ&s",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 54,
+                title: "Once Upon a Time in the West",
+                year: 1968,
+                rating: 8.5,
+                genre: "drama",
+                description: "A mysterious stranger with a harmonica joins forces with a notorious desperado to protect a widow from a ruthless assassin.",
+                image: "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p2803_p_v8_ap.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 55,
+                title: "The Seventh Seal",
+                year: 1957,
+                rating: 8.2,
+                genre: "drama",
+                description: "A knight returning from the Crusades seeks answers about life, death, and the existence of God as he plays chess.",
+                image: "https://images.justwatch.com/poster/172964950/s718/the-seventh-seal.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 56,
+                title: "City Lights",
+                year: 1931,
+                rating: 8.5,
+                genre: "comedy",
+                description: "With the aid of a wealthy erratic tippler, a dewy-eyed tramp who has fallen in love with a sightless flower girl.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/e190680b51fe17d0345d90d5d18a46c80b619b75059c9d24b74286e4234c3de3.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 57,
+                title: "Modern Times",
+                year: 1936,
+                rating: 8.5,
+                genre: "comedy",
+                description: "The Tramp struggles to live in modern industrial society with the help of a young homeless woman.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/1ebd1a5d284d22c32b8033668b565952681c9863c4ef389401e39a9b0883b436.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 58,
+                title: "Singin' in the Rain",
+                year: 1952,
+                rating: 8.3,
+                genre: "comedy",
+                description: "A silent film production company and cast make a difficult transition to sound.",
+                image: "https://m.media-amazon.com/images/S/pv-target-images/df21787f6794a4b854f7ddf78d37accd34fb23ad79248109b12d55f8d5137858.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 59,
+                title: "Some Like It Hot",
+                year: 1959,
+                rating: 8.2,
+                genre: "comedy",
+                description: "After two male musicians witness a mob hit, they flee the state in an all-female band disguised as women.",
+                image: "https://images.justwatch.com/poster/94270780/s718/some-like-it-hot.jpg",
+                trending: false,
+                new: false,
+                top: true
+            },
+            {
+                id: 60,
+                title: "It's a Wonderful Life",
+                year: 1946,
+                rating: 8.6,
+                genre: "drama",
+                description: "An angel is sent from Heaven to help a desperately frustrated businessman by showing him what life would have been like.",
+                image: "https://images.plex.tv/photo?size=large-1920&scale=1&url=https%3A%2F%2Fmetadata-static.plex.tv%2F5%2Fgracenote%2F5e382dfb7014b01cb54d34e74edb8039.jpg",
+                trending: false,
+                new: false,
+                top: true
+            }
+        ];
+
+        // DOM Elements
+        const movieGrid = document.getElementById('movieGrid');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const genreFilter = document.getElementById('genre');
+        const yearFilter = document.getElementById('year');
+        const ratingFilter = document.getElementById('rating');
+        const applyFiltersBtn = document.getElementById('applyFilters');
+        const resetFiltersBtn = document.getElementById('resetFilters');
+        const searchInput = document.getElementById('searchInput');
+        const pageBtns = document.querySelectorAll('.page-btn[data-page]');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Pagination info elements
+        const currentPageSpan = document.getElementById('currentPage');
+        const totalPagesSpan = document.getElementById('totalPages');
+        const startIndexSpan = document.getElementById('startIndex');
+        const endIndexSpan = document.getElementById('endIndex');
+        const totalMoviesSpan = document.getElementById('totalMovies');
+
+        // Current state
+        let currentCategory = 'all';
+        let currentGenre = 'all';
+        let currentYear = 'all';
+        let currentRating = '0';
+        let currentSearch = '';
+        let currentPage = 1;
+        const moviesPerPage = 12;
+
+        // Store filtered movies
+        let filteredMovies = [];
+
+        // Initialize
+        function init() {
+            // Initial filter
+            filteredMovies = filterMovies();
+            renderMovies();
+            setupEventListeners();
+            updatePaginationInfo();
+            updatePagination();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Category buttons
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    currentPage = 1;
+                    updateMovies();
+                });
+            });
+
+            // Filter buttons
+            applyFiltersBtn.addEventListener('click', function () {
+                currentGenre = genreFilter.value;
+                currentYear = yearFilter.value;
+                currentRating = ratingFilter.value;
+                currentPage = 1;
+                updateMovies();
+            });
+
+            resetFiltersBtn.addEventListener('click', resetFilters);
+
+            // Search input
+            searchInput.addEventListener('input', function () {
+                currentSearch = this.value;
+                currentPage = 1;
+                clearTimeout(this.searchTimeout);
+                this.searchTimeout = setTimeout(() => {
+                    updateMovies();
+                }, 300);
+            });
+
+            // Pagination buttons (1-5)
+            pageBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const pageNum = parseInt(this.getAttribute('data-page'));
+                    if (pageNum !== currentPage) {
+                        currentPage = pageNum;
+                        updateMovies();
+                    }
+                });
+            });
+
+            // Previous/Next buttons
+            prevPageBtn.addEventListener('click', goToPrevPage);
+            nextPageBtn.addEventListener('click', goToNextPage);
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', toggleMobileMenu);
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function (event) {
+                if (!mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Reset all filters
+        function resetFilters() {
+            genreFilter.value = 'all';
+            yearFilter.value = 'all';
+            ratingFilter.value = '0';
+            searchInput.value = '';
+
+            categoryBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-category="all"]').classList.add('active');
+
+            currentCategory = 'all';
+            currentGenre = 'all';
+            currentYear = 'all';
+            currentRating = '0';
+            currentSearch = '';
+            currentPage = 1;
+
+            updateMovies();
+        }
+
+        // Filter movies based on current criteria
+        function filterMovies() {
+            return allMovies.filter(movie => {
+                // Category filter
+                if (currentCategory !== 'all') {
+                    if (currentCategory === 'trending' && !movie.trending) return false;
+                    if (currentCategory === 'new' && !movie.new) return false;
+                    if (currentCategory === 'top' && !movie.top) return false;
+                    if (currentCategory === 'action' && movie.genre !== 'action') return false;
+                    if (currentCategory === 'comedy' && movie.genre !== 'comedy') return false;
+                    if (currentCategory === 'drama' && movie.genre !== 'drama') return false;
+                    if (currentCategory === 'sci-fi' && movie.genre !== 'sci-fi') return false;
+                }
+
+                // Genre filter
+                if (currentGenre !== 'all' && movie.genre !== currentGenre) return false;
+
+                // Year filter
+                if (currentYear !== 'all' && movie.year.toString() !== currentYear) return false;
+
+                // Rating filter
+                if (parseFloat(currentRating) > 0 && movie.rating < parseFloat(currentRating)) return false;
+
+                // Search filter
+                if (currentSearch && !movie.title.toLowerCase().includes(currentSearch.toLowerCase())) return false;
+
+                return true;
+            });
+        }
+
+        // Get current page movies
+        function getCurrentPageMovies() {
+            const startIndex = (currentPage - 1) * moviesPerPage;
+            const endIndex = startIndex + moviesPerPage;
+            return filteredMovies.slice(startIndex, endIndex);
+        }
+
+        // Render movies to the grid
+        function renderMovies() {
+            const currentMovies = getCurrentPageMovies();
+
+            movieGrid.innerHTML = '';
+
+            if (currentMovies.length === 0) {
+                movieGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 60px; color: #aaa;">
+                    <i class="fas fa-film" style="font-size: 3rem; margin-bottom: 20px; display: block;"></i>
+                    <h3>No movies found</h3>
+                    <p>Try adjusting your filters or search terms</p>
+                </div>
+            `;
+                return;
+            }
+
+            currentMovies.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                movieCard.innerHTML = `
+                <img src="${movie.image}" alt="${movie.title}" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">${movie.title}</h3>
+                    <div class="movie-meta">
+                        <span>${movie.year}</span>
+                        <span class="movie-rating">
+                            <i class="fas fa-star"></i> ${movie.rating}/10
+                        </span>
+                    </div>
+                    <p class="movie-description">${movie.description}</p>
+                    <div class="movie-actions">
+                        <button class="action-btn watch-btn">
+                            <i class="fas fa-play"></i> Watch
+                        </button>
+                        <button class="action-btn favorite-btn" data-id="${movie.id}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+                movieGrid.appendChild(movieCard);
+            });
+
+            // Add event listeners to buttons
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    const movieId = this.getAttribute('data-id');
+                    console.log(`Toggled favorite for movie ID: ${movieId}`);
+                });
+            });
+
+            document.querySelectorAll('.watch-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const movieTitle = this.closest('.movie-card').querySelector('.movie-title').textContent;
+                    alert(`Now playing: ${movieTitle}`);
+                });
+            });
+        }
+
+        // Update movies and pagination
+        function updateMovies() {
+            // Update filtered movies
+            filteredMovies = filterMovies();
+
+            // Re-render movies
+            renderMovies();
+
+            // Update pagination
+            updatePagination();
+            updatePaginationInfo();
+        }
+
+        // Update pagination buttons
+        function updatePagination() {
+            const totalFilteredPages = Math.ceil(filteredMovies.length / moviesPerPage);
+            const actualTotalPages = Math.max(totalFilteredPages, 1); // At least 1 page
+
+            // Update page buttons
+            pageBtns.forEach(btn => {
+                const pageNum = parseInt(btn.getAttribute('data-page'));
+                btn.classList.remove('active');
+
+                // Show/hide page buttons based on actual total pages
+                if (pageNum <= actualTotalPages) {
+                    btn.style.display = 'flex';
+                    if (pageNum === currentPage) {
+                        btn.classList.add('active');
+                    }
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+
+            // Update prev/next buttons
+            prevPageBtn.disabled = currentPage === 1;
+            nextPageBtn.disabled = currentPage === actualTotalPages || actualTotalPages === 0;
+
+            // Update total pages display
+            totalPagesSpan.textContent = actualTotalPages;
+        }
+
+        // Update pagination info
+        function updatePaginationInfo() {
+            const startIndex = filteredMovies.length > 0 ? (currentPage - 1) * moviesPerPage + 1 : 0;
+            const endIndex = Math.min(currentPage * moviesPerPage, filteredMovies.length);
+
+            currentPageSpan.textContent = currentPage;
+            totalPagesSpan.textContent = Math.ceil(filteredMovies.length / moviesPerPage) || 1;
+            startIndexSpan.textContent = startIndex;
+            endIndexSpan.textContent = endIndex;
+            totalMoviesSpan.textContent = filteredMovies.length;
+
+            // Update total movies in stats
+            document.querySelector('.hero-banner .stat-number').textContent = filteredMovies.length;
+        }
+
+        // Go to previous page
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateMovies();
+            }
+        }
+
+        // Go to next page
+        function goToNextPage() {
+            const totalPages = Math.ceil(filteredMovies.length / moviesPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                updateMovies();
+            }
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+
+</html>

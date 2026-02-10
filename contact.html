@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Cinemax</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.85));
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e50914;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        .nav-links a.active {
+            color: #e50914;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e50914;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            color: #fff;
+            width: 200px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e50914;
+            width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2034&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(229, 9, 20, 0.15), rgba(255, 71, 87, 0.1));
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            color: #fff;
+        }
+
+        .contact-hero p {
+            font-size: 1.3rem;
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .contact-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .contact-stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            min-width: 180px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+        }
+
+        .contact-stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #e50914;
+            display: block;
+        }
+
+        .contact-stat-label {
+            font-size: 1rem;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* Main Contact Section */
+        .contact-main {
+            padding: 100px 0;
+            background: #0a0a0a;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Contact Info Sidebar */
+        .contact-info {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+        }
+
+        .info-header {
+            margin-bottom: 40px;
+        }
+
+        .info-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .info-header p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .contact-method:hover {
+            background: #2a2a2a;
+            border-left-color: #e50914;
+            transform: translateX(5px);
+        }
+
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(229, 9, 20, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #e50914;
+            flex-shrink: 0;
+        }
+
+        .method-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .method-details p {
+            color: #aaa;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .method-details a {
+            color: #e50914;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .method-details a:hover {
+            color: #ff4757;
+            text-decoration: underline;
+        }
+
+        .office-hours {
+            margin-top: 30px;
+            padding: 25px;
+            background: #222;
+            border-radius: 10px;
+        }
+
+        .office-hours h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hour-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .hour-item:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            color: #ddd;
+        }
+
+        .time {
+            color: #e50914;
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .form-header p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #ddd;
+            font-size: 1rem;
+        }
+
+        .form-group label span {
+            color: #e50914;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 15px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e50914;
+            box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .form-checkbox input {
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .form-checkbox label {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        .form-checkbox a {
+            color: #e50914;
+            text-decoration: none;
+        }
+
+        .form-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        .form-submit {
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: #e50914;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff2e43;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background: #111;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #1a1a1a;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .faq-item.active {
+            border-color: #e50914;
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: #222;
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-right: 20px;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: #e50914;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 25px 30px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .faq-answer ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .faq-answer li {
+            color: #aaa;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 100px 0;
+            background: #0a0a0a;
+        }
+
+        .map-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .map-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .map-content p {
+            font-size: 1.1rem;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .location-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border-left: 4px solid #e50914;
+        }
+
+        .location-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(229, 9, 20, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #e50914;
+            flex-shrink: 0;
+        }
+
+        .location-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .location-details p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .map-visual {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 500px;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a1a1a, #222);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: #e50914;
+            margin-bottom: 20px;
+        }
+
+        .map-placeholder h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .map-placeholder p {
+            color: #aaa;
+            max-width: 400px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1925&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #0a0a0a;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 80px 0 30px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-column p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #e50914;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #e50914;
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+
+        .newsletter-form button {
+            width: 100%;
+            padding: 12px 15px;
+            background: #e50914;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #ff2e43;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Form Status Messages */
+        .form-status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .form-status.success {
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid #e50914;
+            color: #e50914;
+            display: block;
+        }
+
+        .form-status.error {
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid #ff4757;
+            color: #ff4757;
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+
+            .contact-container,
+            .map-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-hero h1 {
+                font-size: 3rem;
+            }
+
+            .contact-hero p {
+                font-size: 1.1rem;
+            }
+
+            .contact-stats {
+                gap: 20px;
+            }
+
+            .contact-stat {
+                min-width: 150px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .user-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-box input {
+                width: 180px;
+            }
+
+            .search-box input:focus {
+                width: 230px;
+            }
+
+            .contact-hero {
+                padding: 100px 0 60px;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-stat-number {
+                font-size: 2.2rem;
+            }
+
+            .info-header h2,
+            .form-header h2,
+            .map-content h2,
+            .section-header h2,
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .contact-info,
+            .contact-form-container {
+                padding: 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-hero p {
+                font-size: 1rem;
+            }
+
+            .contact-stats {
+                gap: 15px;
+            }
+
+            .contact-stat {
+                min-width: 100%;
+            }
+
+            .contact-main,
+            .faq-section,
+            .map-section,
+            .cta-section {
+                padding: 70px 0;
+            }
+
+            .contact-method {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .method-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .faq-question {
+                padding: 20px;
+            }
+
+            .faq-question h3 {
+                font-size: 1.1rem;
+            }
+
+            .location-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .location-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .search-box input {
+                width: 150px;
+            }
+
+            .search-box input:focus {
+                width: 200px;
+            }
+
+            .contact-info,
+            .contact-form-container {
+                padding: 20px;
+            }
+
+            .method-details h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">CINE<span>MAX</span></a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movie.html">Movies</a>
+                <a href="show.html">TV Shows</a>
+                <a href="about.html">About</a>
+                <a href="#" class="active">Contact</a>
+            </div>
+
+            <div class="user-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Get In Touch</h1>
+                <p>We're here to help! Whether you have questions about your account, need technical support, want to
+                    provide feedback, or are interested in partnership opportunities, our team is ready to assist you.
+                </p>
+
+                <div class="contact-stats">
+                    <div class="contact-stat">
+                        <span class="contact-stat-number">24/7</span>
+                        <span class="contact-stat-label">Support Available</span>
+                    </div>
+                    <div class="contact-stat">
+                        <span class="contact-stat-number">2h</span>
+                        <span class="contact-stat-label">Average Response Time</span>
+                    </div>
+                    <div class="contact-stat">
+                        <span class="contact-stat-number">98%</span>
+                        <span class="contact-stat-label">Satisfaction Rate</span>
+                    </div>
+                    <div class="contact-stat">
+                        <span class="contact-stat-number">15+</span>
+                        <span class="contact-stat-label">Languages Supported</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <section class="contact-main">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="info-header">
+                        <h2>Contact Information</h2>
+                        <p>Choose your preferred method to reach out to us. We're available through multiple channels to
+                            ensure you get the help you need.</p>
+                    </div>
+
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="method-details">
+                                <h3>Phone Support</h3>
+                                <p>Available 24/7 for urgent issues</p>
+                                <a href="tel:+1-800-555-1234">+1 (800) 555-1234</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-details">
+                                <h3>Email Support</h3>
+                                <p>General inquiries and support</p>
+                                <a href="mailto:support@cinemax.com">support@cinemax.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="method-details">
+                                <h3>Live Chat</h3>
+                                <p>Instant help from our support team</p>
+                                <a href="#" id="startChat">Start Live Chat</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="method-details">
+                                <h3>Help Center</h3>
+                                <p>Find answers to common questions</p>
+                                <a href="#">Visit Help Center</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="office-hours">
+                        <h3><i class="far fa-clock"></i> Office Hours</h3>
+                        <div class="hours-list">
+                            <div class="hour-item">
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">9:00 AM - 8:00 PM EST</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Saturday</span>
+                                <span class="time">10:00 AM - 6:00 PM EST</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Sunday</span>
+                                <span class="time">12:00 PM - 5:00 PM EST</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <div class="form-header">
+                        <h2>Send Us a Message</h2>
+                        <p>Fill out the form below and we'll get back to you as soon as possible. All fields marked with
+                            <span>*</span> are required.</p>
+                    </div>
+
+                    <div class="form-status" id="formStatus"></div>
+
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span>*</span></label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span>*</span></label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span>*</span></label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject <span>*</span></label>
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>Select a topic</option>
+                                <option value="account">Account & Billing</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="content">Content Inquiry</option>
+                                <option value="feedback">Feedback & Suggestions</option>
+                                <option value="business">Business & Partnerships</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message <span>*</span></label>
+                            <textarea id="message" name="message"
+                                placeholder="Please provide details about your inquiry..." required></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Yes, I'd like to receive news, updates, and special offers from
+                                Cinemax. You can unsubscribe at any time. <a href="#">Privacy Policy</a></label>
+                        </div>
+
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find quick answers to common questions about Cinemax services, accounts, and troubleshooting.</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I reset my password?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To reset your password:</p>
+                        <ul>
+                            <li>Go to the Cinemax login page and click "Forgot Password"</li>
+                            <li>Enter the email address associated with your account</li>
+                            <li>Check your email for a password reset link (check spam folder if you don't see it)</li>
+                            <li>Click the link and follow the instructions to create a new password</li>
+                        </ul>
+                        <p>If you're still having trouble, contact our support team for assistance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What devices support Cinemax streaming?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cinemax is available on a wide range of devices including:</p>
+                        <ul>
+                            <li><strong>Smart TVs:</strong> Samsung, LG, Sony, Vizio, and Android TV</li>
+                            <li><strong>Streaming Devices:</strong> Roku, Apple TV, Amazon Fire TV, Chromecast</li>
+                            <li><strong>Gaming Consoles:</strong> PlayStation 4/5, Xbox One/Series X/S</li>
+                            <li><strong>Mobile Devices:</strong> iOS and Android phones and tablets</li>
+                            <li><strong>Computers:</strong> Windows and Mac via web browser</li>
+                        </ul>
+                        <p>Visit our Help Center for detailed setup instructions for each device.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I download content to watch offline?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Cinemax allows downloads on our mobile and tablet apps for offline viewing. Here's what
+                            you need to know:</p>
+                        <ul>
+                            <li>Available on iOS and Android devices</li>
+                            <li>Download up to 100 titles across 5 devices</li>
+                            <li>Content is available for 30 days after download</li>
+                            <li>Once you start watching, you have 48 hours to finish</li>
+                            <li>Some titles may not be available for download due to licensing restrictions</li>
+                        </ul>
+                        <p>Look for the download icon (↓) next to eligible titles.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How can I cancel my subscription?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can cancel your Cinemax subscription at any time:</p>
+                        <ul>
+                            <li>Log into your account on the Cinemax website</li>
+                            <li>Go to "Account Settings" > "Subscription"</li>
+                            <li>Click "Cancel Subscription" and follow the prompts</li>
+                            <li>You'll continue to have access until the end of your current billing period</li>
+                        </ul>
+                        <p>If you subscribed through a third party (Apple, Google, Roku), you'll need to cancel through
+                            their platform. Contact our support team if you need assistance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why is a movie or show not playing?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If content isn't playing, try these troubleshooting steps:</p>
+                        <ul>
+                            <li><strong>Check your internet connection:</strong> We recommend at least 5 Mbps for HD
+                                streaming</li>
+                            <li><strong>Restart the app or device:</strong> Close and reopen the Cinemax app or restart
+                                your device</li>
+                            <li><strong>Clear cache:</strong> In the app settings, try clearing cache and data</li>
+                            <li><strong>Update the app:</strong> Make sure you have the latest version of the Cinemax
+                                app</li>
+                            <li><strong>Check service status:</strong> Visit our status page to see if there are any
+                                known issues</li>
+                        </ul>
+                        <p>If problems persist, contact our technical support team with details about the error message
+                            (if any) and what device you're using.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Locations Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                <div class="map-content">
+                    <h2>Our Global Offices</h2>
+                    <p>Cinemax operates globally with offices in key locations around the world. Visit us or reach out
+                        to our regional teams for localized support and partnership opportunities.</p>
+
+                    <div class="location-list">
+                        <div class="location-item">
+                            <div class="location-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="location-details">
+                                <h3>San Francisco HQ</h3>
+                                <p>123 Cinema Street, San Francisco, CA 94107, USA</p>
+                                <p>+1 (415) 555-7890</p>
+                            </div>
+                        </div>
+
+                        <div class="location-item">
+                            <div class="location-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="location-details">
+                                <h3>London Office</h3>
+                                <p>45 Film Avenue, London W1F 7BQ, United Kingdom</p>
+                                <p>+44 (0)20 7946 0958</p>
+                            </div>
+                        </div>
+
+                        <div class="location-item">
+                            <div class="location-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="location-details">
+                                <h3>Tokyo Office</h3>
+                                <p>7-3 Movie District, Shibuya, Tokyo 150-0043, Japan</p>
+                                <p>+81 3-5459-1234</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-visual">
+                    <div class="map-placeholder">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3>Global Reach</h3>
+                        <p>Cinemax is available in over 190 countries worldwide. Our support team provides assistance in
+                            15+ languages to ensure all our users get the help they need.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Still Have Questions?</h2>
+                <p>Can't find what you're looking for? Our comprehensive Help Center has detailed guides,
+                    troubleshooting articles, and community forums where you can find answers or connect with other
+                    Cinemax users.</p>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="visitHelpCenter">
+                        <i class="fas fa-question-circle"></i> Visit Help Center
+                    </button>
+                    <button class="btn btn-secondary" id="communityForum">
+                        <i class="fas fa-users"></i> Community Forum
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CINEMAX</h3>
+                    <p>The ultimate destination for movie and TV lovers. Stream thousands of titles across all genres
+                        anytime, anywhere.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movie-section.html">Movies</a></li>
+                        <li><a href="tv-section.html">TV Shows</a></li>
+                        <li><a href="about-section.html">About</a></li>
+                        <li><a href="#" class="active">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Account & Billing</a></li>
+                        <li><a href="#">Technical Support</a></li>
+                        <li><a href="#">System Status</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Copyright</a></li>
+                        <li><a href="#">Content Licensing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for service updates, new features, and entertainment news.</p>
+                    <div class="newsletter-form">
+                        <input type="email" id="footerEmail" placeholder="Your email address">
+                        <button id="footerSubscribe">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 CINEMAX. All rights reserved. All movies, TV shows, and content are property of their
+                    respective owners.</p>
+                <p style="margin-top: 10px;">
+                    <a href="#" style="color: #777; margin-right: 15px;">Privacy Policy</a>
+                    <a href="#" style="color: #777; margin-right: 15px;">Terms of Service</a>
+                    <a href="#" style="color: #777;">Cookie Preferences</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact Form Handling
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        const submitBtn = document.getElementById('submitBtn');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Disable submit button and show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            // Simulate form submission (in a real app, this would be an AJAX call)
+            setTimeout(() => {
+                // Get form values
+                const firstName = document.getElementById('firstName').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+
+                // Show success message
+                formStatus.className = 'form-status success';
+                formStatus.innerHTML = `
+                    <i class="fas fa-check-circle"></i> Thank you, ${firstName}! Your message about "${subject}" has been received. 
+                    We'll respond to ${email} within 24 hours.
+                `;
+
+                // Reset form
+                contactForm.reset();
+
+                // Re-enable submit button
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                submitBtn.disabled = false;
+
+                // Scroll to form status
+                formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                // Hide status message after 10 seconds
+                setTimeout(() => {
+                    formStatus.className = 'form-status';
+                    formStatus.innerHTML = '';
+                }, 10000);
+
+            }, 1500);
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close all other FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Live Chat Simulation
+        const startChatBtn = document.getElementById('startChat');
+        startChatBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            // Show chat simulation
+            const chatWindow = document.createElement('div');
+            chatWindow.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 350px;
+                height: 450px;
+                background: #1a1a1a;
+                border-radius: 10px;
+                border: 2px solid #e50914;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                z-index: 1001;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            `;
+
+            chatWindow.innerHTML = `
+                <div style="background: #e50914; color: white; padding: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="fas fa-comments"></i> Cinemax Support</span>
+                    <button id="closeChat" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">×</button>
+                </div>
+                <div style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;">
+                    <div style="background: #222; padding: 12px; border-radius: 10px; max-width: 80%; align-self: flex-start;">
+                        <p style="margin: 0; color: #fff; font-weight: 500;">Cinemax Bot</p>
+                        <p style="margin: 5px 0 0 0; color: #aaa;">Hello! I'm your virtual assistant. How can I help you today?</p>
+                    </div>
+                    <div style="background: rgba(229, 9, 20, 0.2); padding: 12px; border-radius: 10px; max-width: 80%; align-self: flex-end; border: 1px solid rgba(229, 9, 20, 0.3);">
+                        <p style="margin: 0; color: #fff; font-weight: 500;">You</p>
+                        <p style="margin: 5px 0 0 0; color: #aaa;">Hi, I need help with my account.</p>
+                    </div>
+                    <div style="background: #222; padding: 12px; border-radius: 10px; max-width: 80%; align-self: flex-start;">
+                        <p style="margin: 0; color: #fff; font-weight: 500;">Cinemax Bot</p>
+                        <p style="margin: 5px 0 0 0; color: #aaa;">I can help with that! Please select from these options:</p>
+                        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                            <button class="chat-option" style="background: #333; border: 1px solid #444; color: #fff; padding: 8px; border-radius: 5px; cursor: pointer; text-align: left;">Account Login Issues</button>
+                            <button class="chat-option" style="background: #333; border: 1px solid #444; color: #fff; padding: 8px; border-radius: 5px; cursor: pointer; text-align: left;">Billing Questions</button>
+                            <button class="chat-option" style="background: #333; border: 1px solid #444; color: #fff; padding: 8px; border-radius: 5px; cursor: pointer; text-align: left;">Subscription Changes</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid #333; padding: 15px; display: flex;">
+                    <input type="text" placeholder="Type your message..." style="flex: 1; background: #222; border: 1px solid #444; border-radius: 5px; padding: 10px; color: #fff;">
+                    <button style="background: #e50914; color: white; border: none; border-radius: 5px; margin-left: 10px; padding: 0 15px; cursor: pointer; font-weight: 600;">Send</button>
+                </div>
+            `;
+
+            document.body.appendChild(chatWindow);
+
+            // Close chat functionality
+            document.getElementById('closeChat').addEventListener('click', () => {
+                document.body.removeChild(chatWindow);
+            });
+
+            // Chat option buttons
+            chatWindow.querySelectorAll('.chat-option').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    alert('This is a demonstration. In a real implementation, this would connect you to a live support agent or provide automated assistance.');
+                });
+            });
+
+            // Prevent multiple chat windows
+            startChatBtn.removeEventListener('click', arguments.callee);
+        });
+
+        // CTA Button Functionality
+        document.getElementById('visitHelpCenter').addEventListener('click', function () {
+            alert('Redirecting to the Cinemax Help Center...');
+        });
+
+        document.getElementById('communityForum').addEventListener('click', function () {
+            alert('Redirecting to the Cinemax Community Forum...');
+        });
+
+        // Newsletter Subscription
+        document.getElementById('footerSubscribe').addEventListener('click', function () {
+            const email = document.getElementById('footerEmail').value;
+            if (email && email.includes('@')) {
+                alert(`Thank you for subscribing with ${email}! You'll receive our next newsletter soon.`);
+                document.getElementById('footerEmail').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('focus', function () {
+            this.parentElement.style.zIndex = '1001';
+        });
+
+        searchInput.addEventListener('blur', function () {
+            this.parentElement.style.zIndex = 'auto';
+        });
+
+        // Form validation on blur
+        const formInputs = contactForm.querySelectorAll('input[required], select[required], textarea[required]');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', function () {
+                if (!this.value && this.hasAttribute('required')) {
+                    this.style.borderColor = '#ff4757';
+                } else {
+                    this.style.borderColor = '#444';
+                }
+            });
+
+            input.addEventListener('input', function () {
+                if (this.value) {
+                    this.style.borderColor = '#444';
+                }
+            });
+        });
+
+        // Responsive adjustments
+        function handleResize() {
+            // Adjust FAQ padding on small screens
+            if (window.innerWidth < 576) {
+                document.querySelectorAll('.faq-answer').forEach(answer => {
+                    if (answer.parentElement.classList.contains('active')) {
+                        answer.style.padding = '15px 20px';
+                    }
+                });
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</body>
+
+</html>

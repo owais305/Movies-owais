@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My List | Cinemax</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.85));
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e50914;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        .nav-links a.active {
+            color: #e50914;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e50914;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            color: #fff;
+            width: 200px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e50914;
+            width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .user-profile {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #e50914, #ff4757);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .my-list-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .my-list-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(229, 9, 20, 0.15), rgba(155, 89, 182, 0.1));
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .my-list-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            color: #fff;
+        }
+
+        .my-list-hero p {
+            font-size: 1.3rem;
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .list-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .list-stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            min-width: 180px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+        }
+
+        .list-stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #e50914;
+            display: block;
+        }
+
+        .list-stat-label {
+            font-size: 1rem;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* Main Content */
+        .my-list-main {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .list-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+
+        /* Sidebar */
+        .list-sidebar {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            height: fit-content;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-header {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .list-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 15px 20px;
+            background: #222;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 4px solid transparent;
+        }
+
+        .category-btn:hover {
+            background: #2a2a2a;
+        }
+
+        .category-btn.active {
+            background: rgba(229, 9, 20, 0.1);
+            color: #e50914;
+            border-left-color: #e50914;
+        }
+
+        .category-count {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .list-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list-action-btn {
+            padding: 15px 20px;
+            background: transparent;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .list-action-btn:hover {
+            background: rgba(229, 9, 20, 0.1);
+            border-color: #e50914;
+            color: #e50914;
+        }
+
+        /* List Content */
+        .list-content {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .content-header h2 {
+            font-size: 2.2rem;
+            color: #fff;
+        }
+
+        .content-header h2 span {
+            color: #e50914;
+        }
+
+        .list-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .sort-select {
+            padding: 12px 15px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: #222;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+
+        .view-btn {
+            padding: 12px 15px;
+            background: transparent;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background: #e50914;
+            color: white;
+        }
+
+        .view-btn:first-child {
+            border-right: 1px solid #444;
+        }
+
+        /* List Grid/Table */
+        .list-empty {
+            text-align: center;
+            padding: 80px 40px;
+            color: #aaa;
+        }
+
+        .list-empty i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #555;
+            display: block;
+        }
+
+        .list-empty h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .list-empty p {
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .empty-action {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .empty-action:hover {
+            background: #ff2e43;
+        }
+
+        /* Grid View */
+        .list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .list-item {
+            background: #222;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .list-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: #e50914;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .item-remove {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-remove:hover {
+            background: #e50914;
+            transform: scale(1.1);
+        }
+
+        .item-content {
+            padding: 20px;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #fff;
+            height: 2.8rem;
+            overflow: hidden;
+        }
+
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .item-type {
+            color: #e50914;
+            font-weight: 600;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .item-action-btn {
+            flex: 1;
+            padding: 8px 0;
+            background: #333;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .item-action-btn:hover {
+            background: #444;
+        }
+
+        .item-action-btn.play {
+            background: #e50914;
+        }
+
+        .item-action-btn.play:hover {
+            background: #ff2e43;
+        }
+
+        /* Table View */
+        .list-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .list-table th {
+            text-align: left;
+            padding: 15px;
+            background: #222;
+            color: #aaa;
+            font-weight: 600;
+            border-bottom: 2px solid #333;
+        }
+
+        .list-table td {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .list-table tr {
+            transition: background 0.3s;
+        }
+
+        .list-table tr:hover {
+            background: #222;
+        }
+
+        .table-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .table-image {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .table-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .table-meta {
+            display: flex;
+            gap: 15px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .table-type {
+            color: #e50914;
+            font-weight: 600;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .table-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .table-action-btn:hover {
+            background: #444;
+            transform: scale(1.1);
+        }
+
+        .table-action-btn.play {
+            background: #e50914;
+        }
+
+        .table-action-btn.play:hover {
+            background: #ff2e43;
+        }
+
+        /* Recommendations */
+        .recommendations {
+            padding: 80px 0;
+            background: #111;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #fff;
+        }
+
+        .section-title span {
+            color: #e50914;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(229, 9, 20, 0.1);
+            border-color: #e50914;
+            color: #e50914;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .rec-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-5px);
+            border-color: #e50914;
+        }
+
+        .rec-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .rec-content {
+            padding: 20px;
+        }
+
+        .rec-title {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .rec-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .rec-add {
+            width: 100%;
+            padding: 10px;
+            background: rgba(229, 9, 20, 0.1);
+            color: #e50914;
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .rec-add:hover {
+            background: rgba(229, 9, 20, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 80px 0 30px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-column p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #e50914;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #e50914;
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+
+        .newsletter-form button {
+            width: 100%;
+            padding: 12px 15px;
+            background: #e50914;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #ff2e43;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .list-container {
+                grid-template-columns: 1fr;
+            }
+
+            .list-sidebar {
+                order: 2;
+            }
+
+            .list-content {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .my-list-hero h1 {
+                font-size: 3rem;
+            }
+
+            .my-list-hero p {
+                font-size: 1.1rem;
+            }
+
+            .list-stats {
+                gap: 20px;
+            }
+
+            .list-stat {
+                min-width: 150px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .list-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .user-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-box input {
+                width: 180px;
+            }
+
+            .search-box input:focus {
+                width: 230px;
+            }
+
+            .my-list-hero {
+                padding: 100px 0 60px;
+            }
+
+            .my-list-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .list-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .list-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .my-list-hero h1 {
+                font-size: 2rem;
+            }
+
+            .my-list-hero p {
+                font-size: 1rem;
+            }
+
+            .list-stats {
+                gap: 15px;
+            }
+
+            .list-stat {
+                min-width: 100%;
+            }
+
+            .my-list-main {
+                padding: 50px 0;
+            }
+
+            .list-content {
+                padding: 25px;
+            }
+
+            .list-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .search-box input {
+                width: 150px;
+            }
+
+            .search-box input:focus {
+                width: 200px;
+            }
+
+            .list-sidebar,
+            .list-content {
+                padding: 20px;
+            }
+
+            .category-btn {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+
+            .list-action-btn {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">CINE<span>MAX</span></a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movie.html">Movies</a>
+                <a href="show.html">TV Shows</a>
+                <a href="New.html">New & Popular</a>
+                <a href="about.html">About</a>
+                <a href="#" class="active">My List</a>
+            </div>
+
+            <div class="user-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search your list...">
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="my-list-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>My List</h1>
+                <p>Your personal collection of movies and TV shows. Save what you love, organize your watchlist, and
+                    never miss what you want to watch.</p>
+
+                <div class="list-stats">
+                    <div class="list-stat">
+                        <span class="list-stat-number">42</span>
+                        <span class="list-stat-label">Total Items</span>
+                    </div>
+                    <div class="list-stat">
+                        <span class="list-stat-number">28</span>
+                        <span class="list-stat-label">Movies</span>
+                    </div>
+                    <div class="list-stat">
+                        <span class="list-stat-number">14</span>
+                        <span class="list-stat-label">TV Shows</span>
+                    </div>
+                    <div class="list-stat">
+                        <span class="list-stat-number">18</span>
+                        <span class="list-stat-label">Unwatched</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="my-list-main">
+        <div class="container">
+            <div class="list-container">
+                <!-- Sidebar -->
+                <div class="list-sidebar">
+                    <div class="sidebar-header">
+                        <h2>My Collections</h2>
+                        <p>Organize your saved content into categories</p>
+                    </div>
+
+                    <div class="list-categories">
+                        <button class="category-btn active" data-category="all">
+                            <span>All Items</span>
+                            <span class="category-count">42</span>
+                        </button>
+                        <button class="category-btn" data-category="movies">
+                            <span>Movies</span>
+                            <span class="category-count">28</span>
+                        </button>
+                        <button class="category-btn" data-category="tv">
+                            <span>TV Shows</span>
+                            <span class="category-count">14</span>
+                        </button>
+                        <button class="category-btn" data-category="watchlist">
+                            <span>Watchlist</span>
+                            <span class="category-count">18</span>
+                        </button>
+                        <button class="category-btn" data-category="favorites">
+                            <span>Favorites</span>
+                            <span class="category-count">9</span>
+                        </button>
+                        <button class="category-btn" data-category="watched">
+                            <span>Already Watched</span>
+                            <span class="category-count">24</span>
+                        </button>
+                        <button class="category-btn" data-category="custom1">
+                            <span>Sci-Fi Collection</span>
+                            <span class="category-count">12</span>
+                        </button>
+                        <button class="category-btn" data-category="custom2">
+                            <span>Comedy Nights</span>
+                            <span class="category-count">7</span>
+                        </button>
+                    </div>
+
+                    <div class="list-actions">
+                        <button class="list-action-btn" id="createNewList">
+                            <i class="fas fa-plus-circle"></i> Create New List
+                        </button>
+                        <button class="list-action-btn" id="editLists">
+                            <i class="fas fa-edit"></i> Edit Lists
+                        </button>
+                        <button class="list-action-btn" id="shareList">
+                            <i class="fas fa-share-alt"></i> Share List
+                        </button>
+                        <button class="list-action-btn" id="exportList">
+                            <i class="fas fa-download"></i> Export List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="list-content">
+                    <div class="content-header">
+                        <h2>My <span>Watchlist</span></h2>
+
+                        <div class="list-controls">
+                            <select class="sort-select" id="sortSelect">
+                                <option value="date-added">Date Added (Newest)</option>
+                                <option value="date-added-old">Date Added (Oldest)</option>
+                                <option value="title">Title (A-Z)</option>
+                                <option value="title-z">Title (Z-A)</option>
+                                <option value="rating">Rating (High to Low)</option>
+                                <option value="release">Release Date (Newest)</option>
+                            </select>
+
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" data-view="table">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid View (Default) -->
+                    <div class="list-view active" id="gridView">
+                        <div class="list-grid">
+                            <!-- List Item 1 -->
+                            <div class="list-item">
+                                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2094&q=80"
+                                    alt="Dune" class="item-image">
+                                <button class="item-remove" title="Remove from list">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="item-content">
+                                    <h3 class="item-title">Dune: Part Two</h3>
+                                    <div class="item-meta">
+                                        <span class="item-type">Movie</span>
+                                        <span>2023</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="item-action-btn play">
+                                            <i class="fas fa-play"></i> Play
+                                        </button>
+                                        <button class="item-action-btn">
+                                            <i class="fas fa-info"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- List Item 2 -->
+                            <div class="list-item">
+                                <img src="https://images.unsplash.com/photo-1595769812725-4c6564f7528b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                                    alt="The Last of Us" class="item-image">
+                                <button class="item-remove" title="Remove from list">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="item-content">
+                                    <h3 class="item-title">The Last of Us</h3>
+                                    <div class="item-meta">
+                                        <span class="item-type">TV Show</span>
+                                        <span>2023</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="item-action-btn play">
+                                            <i class="fas fa-play"></i> Play
+                                        </button>
+                                        <button class="item-action-btn">
+                                            <i class="fas fa-info"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- List Item 3 -->
+                            <div class="list-item">
+                                <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80"
+                                    alt="Oppenheimer" class="item-image">
+                                <button class="item-remove" title="Remove from list">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="item-content">
+                                    <h3 class="item-title">Oppenheimer</h3>
+                                    <div class="item-meta">
+                                        <span class="item-type">Movie</span>
+                                        <span>2023</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="item-action-btn play">
+                                            <i class="fas fa-play"></i> Play
+                                        </button>
+                                        <button class="item-action-btn">
+                                            <i class="fas fa-info"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- List Item 4 -->
+                            <div class="list-item">
+                                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2068&q=80"
+                                    alt="Succession" class="item-image">
+                                <button class="item-remove" title="Remove from list">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="item-content">
+                                    <h3 class="item-title">Succession</h3>
+                                    <div class="item-meta">
+                                        <span class="item-type">TV Show</span>
+                                        <span>2018-2023</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="item-action-btn play">
+                                            <i class="fas fa-play"></i> Play
+                                        </button>
+                                        <button class="item-action-btn">
+                                            <i class="fas fa-info"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- List Item 5 -->
+                            <div class="list-item">
+                                <img src="https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2034&q=80"
+                                    alt="House of the Dragon" class="item-image">
+                                <button class="item-remove" title="Remove from list">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="item-content">
+                                    <h3 class="item-title">House of the Dragon</h3>
+                                    <div class="item-meta">
+                                        <span class="item-type">TV Show</span>
+                                        <span>2022</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="item-action-btn play">
+                                            <i class="fas fa-play"></i> Play
+                                        </button>
+                                        <button class="item-action-btn">
+                                            <i class="fas fa-info"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- List Item 6 -->
+                            <div class="list-item">
+                                <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                                    alt="The Batman" class="item-image">
+                                <button class="item-remove" title="Remove from list">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="item-content">
+                                    <h3 class="item-title">The Batman</h3>
+                                    <div class="item-meta">
+                                        <span class="item-type">Movie</span>
+                                        <span>2022</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="item-action-btn play">
+                                            <i class="fas fa-play"></i> Play
+                                        </button>
+                                        <button class="item-action-btn">
+                                            <i class="fas fa-info"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table View (Hidden by default) -->
+                    <div class="list-view" id="tableView">
+                        <table class="list-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Added</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="table-item">
+                                            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2094&q=80"
+                                                alt="Dune" class="table-image">
+                                            <div class="table-info">
+                                                <h4>Dune: Part Two</h4>
+                                                <div class="table-meta">
+                                                    <span class="table-type">Movie</span>
+                                                    <span>2023 • 2h 46m</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Movie</td>
+                                    <td>Mar 15, 2023</td>
+                                    <td>
+                                        <i class="fas fa-star" style="color: #ffc107;"></i> 8.9
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="table-action-btn play" title="Play">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                            <button class="table-action-btn" title="Info">
+                                                <i class="fas fa-info"></i>
+                                            </button>
+                                            <button class="table-action-btn" title="Remove">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="table-item">
+                                            <img src="https://images.unsplash.com/photo-1595769812725-4c6564f7528b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                                                alt="The Last of Us" class="table-image">
+                                            <div class="table-info">
+                                                <h4>The Last of Us</h4>
+                                                <div class="table-meta">
+                                                    <span class="table-type">TV Show</span>
+                                                    <span>2023 • 9 Episodes</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>TV Show</td>
+                                    <td>Feb 28, 2023</td>
+                                    <td>
+                                        <i class="fas fa-star" style="color: #ffc107;"></i> 9.1
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="table-action-btn play" title="Play">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                            <button class="table-action-btn" title="Info">
+                                                <i class="fas fa-info"></i>
+                                            </button>
+                                            <button class="table-action-btn" title="Remove">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="table-item">
+                                            <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80"
+                                                alt="Oppenheimer" class="table-image">
+                                            <div class="table-info">
+                                                <h4>Oppenheimer</h4>
+                                                <div class="table-meta">
+                                                    <span class="table-type">Movie</span>
+                                                    <span>2023 • 3h 0m</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Movie</td>
+                                    <td>Mar 10, 2023</td>
+                                    <td>
+                                        <i class="fas fa-star" style="color: #ffc107;"></i> 8.6
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="table-action-btn play" title="Play">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                            <button class="table-action-btn" title="Info">
+                                                <i class="fas fa-info"></i>
+                                            </button>
+                                            <button class="table-action-btn" title="Remove">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State (Hidden by default) -->
+                    <div class="list-view" id="emptyView" style="display: none;">
+                        <div class="list-empty">
+                            <i class="far fa-bookmark"></i>
+                            <h3>Your list is empty</h3>
+                            <p>Start building your personal collection by saving movies and TV shows you want to watch
+                                later.</p>
+                            <button class="empty-action" id="browseContent">
+                                <i class="fas fa-search"></i> Browse Content
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="recommendations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Based on <span>Your List</span></h2>
+                <button class="refresh-btn" id="refreshRecs">
+                    <i class="fas fa-redo"></i> Refresh
+                </button>
+            </div>
+
+            <div class="rec-grid">
+                <div class="rec-card">
+                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80"
+                        alt="Interstellar" class="rec-image">
+                    <div class="rec-content">
+                        <h4 class="rec-title">Interstellar</h4>
+                        <div class="rec-meta">
+                            <span>Movie</span>
+                            <span>2014</span>
+                        </div>
+                        <button class="rec-add">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rec-card">
+                    <img src="https://images.unsplash.com/photo-1535051156240-51b48b0f78d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80"
+                        alt="Blade Runner 2049" class="rec-image">
+                    <div class="rec-content">
+                        <h4 class="rec-title">Blade Runner 2049</h4>
+                        <div class="rec-meta">
+                            <span>Movie</span>
+                            <span>2017</span>
+                        </div>
+                        <button class="rec-add">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rec-card">
+                    <img src="https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80"
+                        alt="Stranger Things" class="rec-image">
+                    <div class="rec-content">
+                        <h4 class="rec-title">Stranger Things</h4>
+                        <div class="rec-meta">
+                            <span>TV Show</span>
+                            <span>2016</span>
+                        </div>
+                        <button class="rec-add">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rec-card">
+                    <img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                        alt="Breaking Bad" class="rec-image">
+                    <div class="rec-content">
+                        <h4 class="rec-title">Breaking Bad</h4>
+                        <div class="rec-meta">
+                            <span>TV Show</span>
+                            <span>2008</span>
+                        </div>
+                        <button class="rec-add">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rec-card">
+                    <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80"
+                        alt="Spider-Man" class="rec-image">
+                    <div class="rec-content">
+                        <h4 class="rec-title">Spider-Man: No Way Home</h4>
+                        <div class="rec-meta">
+                            <span>Movie</span>
+                            <span>2021</span>
+                        </div>
+                        <button class="rec-add">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CINEMAX</h3>
+                    <p>The ultimate destination for movie and TV lovers. Stream thousands of titles across all genres
+                        anytime, anywhere.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Your Account</h3>
+                    <ul>
+                        <li><a href="#" class="active">My List</a></li>
+                        <li><a href="#">Watch History</a></li>
+                        <li><a href="#">Continue Watching</a></li>
+                        <li><a href="#">Account Settings</a></li>
+                        <li><a href="#">Subscription</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Browse</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movie-section.html">Movies</a></li>
+                        <li><a href="tv-section.html">TV Shows</a></li>
+                        <li><a href="new-popular-section.html">New & Popular</a></li>
+                        <li><a href="about-section.html">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Preferences</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Stay Updated</h3>
+                    <p>Get notified when new content is added to your watchlist or when items become available.</p>
+                    <div class="newsletter-form">
+                        <input type="email" id="footerEmail" placeholder="Your email address">
+                        <button id="footerSubscribe">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 CINEMAX. All rights reserved. All movies, TV shows, and content are property of their
+                    respective owners.</p>
+                <p style="margin-top: 10px;">
+                    <a href="#" style="color: #777; margin-right: 15px;">Privacy Policy</a>
+                    <a href="#" style="color: #777; margin-right: 15px;">Terms of Service</a>
+                    <a href="#" style="color: #777;">Cookie Preferences</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Category Filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const listItems = document.querySelectorAll('.list-item');
+        const tableRows = document.querySelectorAll('.list-table tbody tr');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all category buttons
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const category = btn.getAttribute('data-category');
+                updateItemCounts(category);
+
+                // In a real app, this would filter the displayed content
+                console.log(`Filtering by category: ${category}`);
+            });
+        });
+
+        function updateItemCounts(category) {
+            // In a real app, this would update counts based on filtering
+            // For now, we'll simulate it
+            const counts = {
+                'all': 42,
+                'movies': 28,
+                'tv': 14,
+                'watchlist': 18,
+                'favorites': 9,
+                'watched': 24,
+                'custom1': 12,
+                'custom2': 7
+            };
+
+            // Update the "All Items" count to show filtered count
+            document.querySelector('[data-category="all"] .category-count').textContent = counts[category] || 42;
+        }
+
+        // View Toggle
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const gridView = document.getElementById('gridView');
+        const tableView = document.getElementById('tableView');
+        const emptyView = document.getElementById('emptyView');
+
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const view = btn.getAttribute('data-view');
+
+                // Remove active class from all view buttons
+                viewBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                // Show/hide views
+                if (view === 'grid') {
+                    gridView.style.display = 'block';
+                    tableView.style.display = 'none';
+                    emptyView.style.display = 'none';
+                } else if (view === 'table') {
+                    gridView.style.display = 'none';
+                    tableView.style.display = 'block';
+                    emptyView.style.display = 'none';
+                }
+            });
+        });
+
+        // Remove Items from List
+        document.querySelectorAll('.item-remove, .table-action-btn:last-child').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                const item = this.closest('.list-item') || this.closest('tr');
+                const title = item.querySelector('.item-title, .table-info h4').textContent;
+
+                if (confirm(`Remove "${title}" from your list?`)) {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(100px)';
+
+                    setTimeout(() => {
+                        item.remove();
+
+                        // Update counts
+                        updateListCounts(-1);
+
+                        // Check if list is empty
+                        checkEmptyState();
+                    }, 300);
+                }
+            });
+        });
+
+        // Play Buttons
+        document.querySelectorAll('.item-action-btn.play, .table-action-btn.play').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                const item = this.closest('.list-item') || this.closest('tr');
+                const title = item.querySelector('.item-title, .table-info h4').textContent;
+
+                alert(`Now playing: ${title}`);
+            });
+        });
+
+        // Info Buttons
+        document.querySelectorAll('.item-action-btn:not(.play), .table-action-btn:not(.play):not(:last-child)').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                const item = this.closest('.list-item') || this.closest('tr');
+                const title = item.querySelector('.item-title, .table-info h4').textContent;
+
+                alert(`Showing details for: ${title}`);
+            });
+        });
+
+        // Add to List from Recommendations
+        document.querySelectorAll('.rec-add').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const card = this.closest('.rec-card');
+                const title = card.querySelector('.rec-title').textContent;
+
+                // Change button state
+                this.innerHTML = '<i class="fas fa-check"></i> Added';
+                this.style.background = '#2ed573';
+                this.style.color = '#0a0a0a';
+                this.style.borderColor = '#2ed573';
+
+                // Update counts
+                updateListCounts(1);
+
+                // Show success message
+                showToast(`Added "${title}" to your list`);
+
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-plus"></i> Add to List';
+                    this.style.background = 'rgba(229, 9, 20, 0.1)';
+                    this.style.color = '#e50914';
+                    this.style.borderColor = 'rgba(229, 9, 20, 0.3)';
+                }, 2000);
+            });
+        });
+
+        // Sort Functionality
+        const sortSelect = document.getElementById('sortSelect');
+        sortSelect.addEventListener('change', function () {
+            console.log(`Sorting by: ${this.value}`);
+            // In a real app, this would reorder the list items
+        });
+
+        // List Actions
+        document.getElementById('createNewList').addEventListener('click', () => {
+            const listName = prompt('Enter a name for your new list:');
+            if (listName) {
+                // Create new category button
+                const newCategory = document.createElement('button');
+                newCategory.className = 'category-btn';
+                newCategory.setAttribute('data-category', 'new');
+                newCategory.innerHTML = `
+                    <span>${listName}</span>
+                    <span class="category-count">0</span>
+                `;
+
+                // Add to categories list before the action buttons
+                const categoriesContainer = document.querySelector('.list-categories');
+                const actionButtons = document.querySelector('.list-actions');
+                categoriesContainer.insertBefore(newCategory, actionButtons);
+
+                // Add click event
+                newCategory.addEventListener('click', function () {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+
+                showToast(`Created new list: "${listName}"`);
+            }
+        });
+
+        document.getElementById('editLists').addEventListener('click', () => {
+            alert('Edit lists functionality would open a modal to rename, delete, or reorder lists.');
+        });
+
+        document.getElementById('shareList').addEventListener('click', () => {
+            const shareUrl = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Cinemax Watchlist',
+                    text: 'Check out my movie and TV show watchlist on Cinemax!',
+                    url: shareUrl
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(shareUrl);
+                showToast('List link copied to clipboard!');
+            }
+        });
+
+        document.getElementById('exportList').addEventListener('click', () => {
+            alert('Exporting your list as CSV...');
+        });
+
+        document.getElementById('refreshRecs').addEventListener('click', () => {
+            // Simulate refreshing recommendations
+            const recCards = document.querySelectorAll('.rec-card');
+            recCards.forEach(card => {
+                card.style.opacity = '0.5';
+            });
+
+            setTimeout(() => {
+                recCards.forEach(card => {
+                    card.style.opacity = '1';
+                });
+                showToast('Recommendations refreshed!');
+            }, 500);
+        });
+
+        document.getElementById('browseContent').addEventListener('click', () => {
+            alert('Redirecting to browse content...');
+        });
+
+        // Newsletter Subscription
+        document.getElementById('footerSubscribe').addEventListener('click', function () {
+            const email = document.getElementById('footerEmail').value;
+            if (email && email.includes('@')) {
+                alert(`Thank you for subscribing with ${email}! You'll receive updates about your list.`);
+                document.getElementById('footerEmail').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+
+            // Filter list items in grid view
+            listItems.forEach(item => {
+                const title = item.querySelector('.item-title').textContent.toLowerCase();
+                if (title.includes(searchTerm) || searchTerm === '') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Filter table rows
+            tableRows.forEach(row => {
+                const title = row.querySelector('.table-info h4').textContent.toLowerCase();
+                if (title.includes(searchTerm) || searchTerm === '') {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Check if any items are visible
+            checkEmptyState();
+        });
+
+        // Helper Functions
+        function updateListCounts(change) {
+            // Update total count
+            const totalCount = document.querySelector('[data-category="all"] .category-count');
+            let currentCount = parseInt(totalCount.textContent);
+            currentCount += change;
+            totalCount.textContent = currentCount;
+
+            // Update stats in hero section
+            const totalStat = document.querySelector('.list-stat:nth-child(1) .list-stat-number');
+            totalStat.textContent = currentCount;
+        }
+
+        function checkEmptyState() {
+            const visibleItems = Array.from(listItems).filter(item =>
+                item.style.display !== 'none'
+            ).length;
+
+            const visibleRows = Array.from(tableRows).filter(row =>
+                row.style.display !== 'none' && row.style.display !== ''
+            ).length;
+
+            if (visibleItems === 0 && visibleRows === 0) {
+                gridView.style.display = 'none';
+                tableView.style.display = 'none';
+                emptyView.style.display = 'block';
+            } else {
+                // Ensure correct view is displayed
+                const activeView = document.querySelector('.view-btn.active').getAttribute('data-view');
+                if (activeView === 'grid') {
+                    gridView.style.display = 'block';
+                    tableView.style.display = 'none';
+                    emptyView.style.display = 'none';
+                } else {
+                    gridView.style.display = 'none';
+                    tableView.style.display = 'block';
+                    emptyView.style.display = 'none';
+                }
+            }
+        }
+
+        function showToast(message) {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #e50914;
+                color: white;
+                padding: 15px 30px;
+                border-radius: 8px;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                animation: slideUp 0.3s ease;
+            `;
+
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideDown 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+
+            // Add CSS for animations
+            if (!document.querySelector('#toast-animations')) {
+                const style = document.createElement('style');
+                style.id = 'toast-animations';
+                style.textContent = `
+                    @keyframes slideUp {
+                        from { transform: translate(-50%, 100px); opacity: 0; }
+                        to { transform: translate(-50%, 0); opacity: 1; }
+                    }
+                    @keyframes slideDown {
+                        from { transform: translate(-50%, 0); opacity: 1; }
+                        to { transform: translate(-50%, 100px); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Initialize
+        updateItemCounts('all');
+    </script>
+</body>
+
+</html>
